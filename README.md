@@ -6,7 +6,7 @@
 
 ## ✨ À propos
 
-**BANK SIMULATOR** est un projet Python qui simule le fonctionnement d'une banque moderne : création de comptes, dépôts, retraits et gestion du solde.
+**BANK SIMULATOR** est un projet Python qui simule le fonctionnement d'une banque moderne : création de comptes, dépôts, retraits et gestion du solde. Le but est de pouvoir réellement comprendre les concepts informatiques derrière un projet interactif.
 
 Toute la logique est écrite **sans intelligence artificielle** : uniquement de la programmation orientée objet, des règles claires et de la rigueur. 🎯
 
