@@ -1,12 +1,18 @@
 class CompteBancaire():
-    def __init__(self,name,balance,id,date):
+    def __init__(self,name,balance,id,date,password):
         self.name = name
         self._balance = balance
         self._id = id
         self.date = date
+        self._password = password
 
     def greet(self): # welcoming the client
-        print(f"Hello {self.name}, Welcome to your bank account ! ")
+        access = input("Enter the password to access to your account !")
+        if (self._password == access): 
+            print(f"Hello {self.name}, Welcome to your bank account ! ")
+        else :
+            print(f"The password is wrong you can't access to your account !")
+
     
     def deposit(self,amount,date): # method to add an amount of your account
         history = {"Montant " : +amount, "Date" : date}
@@ -39,7 +45,11 @@ class CompteBancaire():
 class CompteCourant(CompteBancaire):
 
     def greet(self):
-        print(f"Hello {self.name}, Welcome to your Current Account ! ") #herits and also permitts to do all operations 
+        access = input("Enter the password to access to your account :")
+        if (self._password == access): 
+            print(f"Hello {self.name}, Welcome to your Current Account ! ") #herits and also permitts to do all operations 
+        else :
+            print(f"The password is wrong you can't access to your account !")
 
     def withdraw(self,amount,date):
          shopping = input("Veuillez rentrer le nom de la boutique : ")
@@ -52,13 +62,40 @@ class CompteCourant(CompteBancaire):
             for key,montant in history.items():
                 print(f"{key} : {montant}")
 
-
-
-
-
-
 class CompteEpargne(CompteBancaire):
-    pass #herits and also allowed to invest money 
 
+    def withdraw(self,amount,date):
+             action = input("Veuillez rentrer le nom de l'action : ")
+             history = {"Montant " : -amount, "Date" : date, "Actions " : action}
+             self._balance -= amount
+             if (self._balance < 0):
+                print("Vous êtes à découvert ! Vous ne pouvez pas effectuer un ordre !")
+             else : 
+                print("Amount withdrawed successfully !")
+                for key,montant in history.items():
+                    print(f"{key} : {montant}")
+
+    
+    def pea(self):
+        if (self._balance > 0 ):
+            print("Vous pouvez investir dans des actions, ETF, Crypto ou autres")
+            action = input("Choisissez l'action dans laquelle vous voulez investir :")
+            somme = int(input("Combien souhaitez-vous investir (en €) : "))
+            day = input("Rentrez la date sous le format (JJ/MM/AAAA) : ")
+            CompteEpargne.withdraw(self, amount = somme,date = day)
+            for i in range(1,25):
+                somme = somme + 0.25*somme
+            print(f"Voici la somme si vous investissez pendant 2 ans : {somme} €")
+        else:
+            print("Votre solde ne vous permet pas d'investir dans des actions ! ")
+
+
+
+    
+    def livret_a():
+        pass
+     #herits and also allowed to invest money 
+    
+    
 class ComptePro(CompteBancaire):
     pass #herits and also deals with firms 
