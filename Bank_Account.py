@@ -7,7 +7,7 @@ class CompteBancaire():
         self._password = password
 
     def greet(self): # welcoming the client
-        access = input("Enter the password to access to your account !")
+        access = input("Enter the password to access to your account :")
         if (self._password == access): 
             print(f"Hello {self.name}, Welcome to your bank account ! ")
         else :
@@ -24,13 +24,28 @@ class CompteBancaire():
 
     def withdraw(self,amount,date): # method to withdraw an amount of money
         history = {"Montant " : -amount, "Date" : date}
-        self._balance -= amount
         if (self._balance < 0):
              print("Vous êtes à découvert ! Vous ne pouvez pas retirer d'argent !")
+             pass
         else : 
+            self._balance -= amount
             print("Amount withdrawed successfully !")
             for key,montant in history.items():
                     print(f"{key} : {montant}")
+
+    def transfert_to(self,target,amount,date):
+        if (self._balance<0):
+            print("Le transfert n'est pas possible ! ")
+        elif (not isinstance(target,CompteBancaire)):
+            print(f" {target} n'est pas un compte ! ")
+            pass
+        elif(target == self):
+            print("Un virement à soi-même n'est pas possible !")
+            pass
+        else:
+            self.withdraw(amount,date)
+            target.deposit(amount,date)
+
 
     
 
@@ -54,10 +69,10 @@ class CompteCourant(CompteBancaire):
     def withdraw(self,amount,date):
          shopping = input("Veuillez rentrer le nom de la boutique : ")
          history = {"Montant " : -amount, "Date" : date, "Place " : shopping}
-         self._balance -= amount
          if (self._balance < 0):
             print("Vous êtes à découvert ! Vous ne pouvez pas retirer d'argent !")
          else : 
+            self._balance -= amount
             print("Amount withdrawed successfully !")
             for key,montant in history.items():
                 print(f"{key} : {montant}")
@@ -67,10 +82,10 @@ class CompteEpargne(CompteBancaire):
     def withdraw(self,amount,date):
              action = input("Veuillez rentrer le nom de l'action : ")
              history = {"Montant " : -amount, "Date" : date, "Actions " : action}
-             self._balance -= amount
              if (self._balance < 0):
                 print("Vous êtes à découvert ! Vous ne pouvez pas effectuer un ordre !")
              else : 
+                self._balance -= amount
                 print("Amount withdrawed successfully !")
                 for key,montant in history.items():
                     print(f"{key} : {montant}")
@@ -99,3 +114,6 @@ class CompteEpargne(CompteBancaire):
     
 class ComptePro(CompteBancaire):
     pass #herits and also deals with firms 
+
+
+    

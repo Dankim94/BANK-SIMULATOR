@@ -25,6 +25,7 @@ Toute la logique est écrite **sans intelligence artificielle** : uniquement de 
 - [x] 🏗️ Classe de compte bancaire
 - [x] 🖥️ Programme de simulation
 - [x] 💳 Plusieurs types de comptes (courant, épargne)
+- [x] 💸 Virement d'un compte à un autre 
 - [ ] 📈 Intérêts sur l'épargne
 - [ ] 💾 Sauvegarde des données
 - [ ] 🧪 Tests unitaires
